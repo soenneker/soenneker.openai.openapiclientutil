@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.OpenAI.HttpClients" Version="11.0.203" />
+        <PackageReference Include="Soenneker.OpenAI.HttpClients" Version="11.0.204" />
         <PackageReference Include="Soenneker.OpenAI.OpenApiClient" Version="11.0.191" />
     </ItemGroup>
 </Project>
