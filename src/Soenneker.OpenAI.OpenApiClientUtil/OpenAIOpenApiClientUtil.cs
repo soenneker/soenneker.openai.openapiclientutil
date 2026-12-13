@@ -18,9 +18,10 @@ public sealed class OpenAIOpenApiClientUtil : IOpenAIOpenApiClientUtil
 
     public OpenAIOpenApiClientUtil(IOpenAIOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<OpenAIOpenApiClient>(async token =>
+        _client = new AsyncSingleton<OpenAIOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IOpenAIOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
