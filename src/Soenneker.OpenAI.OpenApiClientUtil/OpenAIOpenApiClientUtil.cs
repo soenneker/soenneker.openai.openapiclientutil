@@ -14,6 +14,7 @@ namespace Soenneker.OpenAI.OpenApiClientUtil;
 /// <inheritdoc cref="IOpenAIOpenApiClientUtil" />
 public sealed class OpenAIOpenApiClientUtil : IOpenAIOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<OpenAIOpenApiClient> _client;
 
     public OpenAIOpenApiClientUtil(IOpenAIOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class OpenAIOpenApiClientUtil : IOpenAIOpenApiClientUtil
             var clientProvider = (IOpenAIOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new OpenAIOpenApiClient(requestAdapter);
         });
